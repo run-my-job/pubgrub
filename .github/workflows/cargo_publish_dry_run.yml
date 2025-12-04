@@ -3,8 +3,8 @@
 name: Check crate publishing works
 on:
   pull_request:
-    branches: [ release ]
-  workflow_dispatch:
+    branches: [release]
+  workflow_dispatch: null
 
 env:
   CARGO_TERM_COLOR: always
@@ -12,7 +12,7 @@ env:
 jobs:
   cargo_publish_dry_run:
     name: Publishing works
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Install stable Rust

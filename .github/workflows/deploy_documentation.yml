@@ -1,17 +1,14 @@
 # Deploys the latest development documentation to Github Pages
 
 name: Deploy documentation
-on:
-  push:
-    branches: [ dev ]
-  workflow_dispatch:
+on: push
 
 env:
   CARGO_TERM_COLOR: always
 
 jobs:
   deploy_documentation:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable

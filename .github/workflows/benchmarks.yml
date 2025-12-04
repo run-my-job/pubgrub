@@ -1,16 +1,11 @@
 name: Benchmarks (CodSpeed)
 
-on:
-  push:
-    branches:
-      - dev
-  pull_request:
-  workflow_dispatch:
+on: push
 
 jobs:
   benchmarks:
     name: Run benchmarks
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Setup rust toolchain, cache and cargo-codspeed binary

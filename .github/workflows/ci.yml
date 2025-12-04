@@ -1,10 +1,5 @@
 name: CI
-on:
-  pull_request:
-  merge_group:
-  push:
-    branches: [ release, dev ]
-  schedule: [ cron: "0 6 * * 4" ]
+on: push
 
 env:
   CARGO_TERM_COLOR: always
@@ -12,7 +7,7 @@ env:
 jobs:
   test:
     name: Tests
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -21,7 +16,7 @@ jobs:
 
   clippy:
     name: Clippy
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -34,7 +29,7 @@ jobs:
 
   check_formatting:
     name: Formatting
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -44,7 +39,7 @@ jobs:
 
   check_documentation:
     name: Docs
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -55,7 +50,7 @@ jobs:
 
   minimal-versions:
     name: Minimal versions
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@nightly
